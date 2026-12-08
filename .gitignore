@@ -8,3 +8,6 @@ qdrant_chunks/
 module_03/data/sources/ext_gost32601.pdf
 module_04/qdrant_chunks/
 __pycache__/
+
+module_06/.env
+module_06/data/simulate_outage.flag
