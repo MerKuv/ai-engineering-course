@@ -75,15 +75,13 @@ def trim_history(history: list, max_messages: int = WINDOW) -> list:
 #  ПЕРЕФОРМУЛИРОВКА: уточняющий вопрос -> самостоятельный
 # ====================================================================
 
-# ------------------------------------------------------------------
-# TODO 2. Напиши системный промпт переформулировки.
-#
-# Модель получит историю диалога и последний вопрос инженера. Она должна
-# вернуть ТОЛЬКО переформулированный вопрос — понятный без диалога:
-# вместо местоимений и отсылок («у него», «а для этого же оборудования»)
-# должны стоять конкретные названия и коды из истории.
-# ------------------------------------------------------------------
-CONDENSE_SYSTEM = ""
+CONDENSE_SYSTEM = (
+    "Ниже диалог инженера с ассистентом по базе знаний предприятия. "
+    "Переформулируй ПОСЛЕДНИЙ вопрос инженера так, чтобы он был понятен "
+    "без диалога: подставь вместо местоимений и отсылок («у него», «а для "
+    "этого же оборудования») конкретные названия и коды из истории. "
+    "Верни ТОЛЬКО переформулированный вопрос, без пояснений."
+)
 
 CONDENSE_PROMPT = ChatPromptTemplate.from_messages([
     ("system", CONDENSE_SYSTEM),
@@ -93,30 +91,26 @@ CONDENSE_PROMPT = ChatPromptTemplate.from_messages([
 
 
 def build_condense_chain(model):
-    """Цепочка переформулировки: промпт с историей -> модель -> строка.
+    """Цепочка переформулировки: промпт с историей -> модель -> строка."""
+    return CONDENSE_PROMPT | model | StrOutputParser()
 
-    TODO 3. Собери цепочку из CONDENSE_PROMPT, модели и StrOutputParser().
-    """
-    raise NotImplementedError("TODO 3: цепочка переформулировки")
-
-
-# ====================================================================
-#  ДИАЛОГОВЫЙ ШАГ: переформулировка (если есть история) + поиск
-# ====================================================================
 
 def dialog_step(question: str, history: list, model) -> dict:
-    """Один шаг диалога. Возвращает {"answer", "sources", "standalone"}.
+    """Один шаг диалога. Возвращает {"answer", "sources", "standalone"}."""
+    if not history:
+        standalone = question
+    else:
+        standalone = build_condense_chain(model).invoke({
+            "history": trim_history(history),
+            "question": question,
+        }).strip()
 
-    TODO 4. Правила:
-      * истории нет -> вопрос уже самостоятельный, модель НЕ вызывается;
-      * история есть -> вызови condense-цепочку с окном истории:
-        {"history": trim_history(history), "question": question},
-        результату сделай .strip() — это самостоятельный вопрос;
-      * отправь самостоятельный вопрос в rag_answer(...) и верни
-        {"answer": ..., "sources": ..., "standalone": самостоятельный вопрос}.
-    """
-    raise NotImplementedError("TODO 4: шаг диалога")
-
+    rag_res = rag_answer(standalone)
+    return {
+        "answer": rag_res["answer"],
+        "sources": rag_res.get("sources") or [],
+        "standalone": standalone,
+    }
 
 def run_dialog():
     llm = make_llm()
