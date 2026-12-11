@@ -1,0 +1,6 @@
+{
+  "status": "rejected_or_not_required",
+  "reason": "Оборудование с кодом 'PUMP-99' не найдено в реестре предприятия.",
+  "human_confirmation_requested": false,
+  "timestamp": "2026-12-09T08:48:20.258049+00:00"
+}

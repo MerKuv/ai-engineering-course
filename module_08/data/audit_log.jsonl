@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-09T08:48:09.525947+00:00", "tool": "get_equipment_status", "params": {"equipment_id": "НМ-205"}, "ok": true}
+{"timestamp": "2026-12-09T08:48:12.385090+00:00", "tool": "create_ticket", "params": {"equipment_id": "НМ-205", "priority": "medium"}, "ok": true}
+{"timestamp": "2026-12-09T08:48:17.749663+00:00", "tool": "list_registered_equipment", "params": {}, "ok": true}
+{"timestamp": "2026-12-09T08:48:19.947571+00:00", "tool": "get_equipment_status", "params": {"equipment_id": "PUMP-99"}, "ok": false}
+{"timestamp": "2026-12-09T08:48:26.140162+00:00", "tool": "get_equipment_status", "params": {"equipment_id": "КМ-101"}, "ok": true}
+{"timestamp": "2026-12-09T08:48:28.095884+00:00", "tool": "create_ticket", "params": {"equipment_id": "КМ-101", "priority": "medium"}, "ok": true}

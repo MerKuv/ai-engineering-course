@@ -1,0 +1,42 @@
+[
+  {
+    "id": "220375e8",
+    "equipment_id": "SEP-04",
+    "description": "растёт вибрация на SEP-04, приоритет high",
+    "priority": "high",
+    "status": "open",
+    "created_at": "2026-12-08T14:51:34.702871+00:00"
+  },
+  {
+    "id": "e7da2bf2",
+    "equipment_id": "SEP-04",
+    "description": "Рост вибрации на SEP-04, требуется срочное вмешательство",
+    "priority": "high",
+    "status": "open",
+    "created_at": "2026-12-08T14:51:45.273691+00:00"
+  },
+  {
+    "id": "ea20b708",
+    "equipment_id": "PUMP-07",
+    "description": "растёт вибрация на подшипнике PUMP-07",
+    "priority": "medium",
+    "status": "open",
+    "created_at": "2026-12-08T14:59:00.947922+00:00"
+  },
+  {
+    "id": "66704e55",
+    "equipment_id": "SEP-04",
+    "description": "подозрение на утечку масла на SEP-04",
+    "priority": "critical",
+    "status": "open",
+    "created_at": "2026-12-08T14:59:39.914115+00:00"
+  },
+  {
+    "id": "14d25244",
+    "equipment_id": "PUMP-07",
+    "description": "стук",
+    "priority": "high",
+    "status": "open",
+    "created_at": "2026-12-08T14:59:58.834730+00:00"
+  }
+]
